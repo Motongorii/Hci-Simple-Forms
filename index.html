@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HCI Forms - Task</title>
+  <style>
+    :root {
+      --bg: #e9f1fa;
+      --surface: #ffffff;
+      --surface-dark: #f1f5fa;
+      --text-primary: #1a2a41;
+      --text-secondary: #5f748f;
+      --accent: #3d79f0;
+      --accent-2: #4ba0ec;
+      --border: #d5e0f3;
+      --shadow: 0 14px 30px rgba(32, 63, 107, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+      margin: 0;
+      color: var(--text-primary);
+      background: radial-gradient(circle at top, #f3f8ff, var(--bg) 50%);
+      min-height: 100vh;
+    }
+
+    .toolbar {
+      display: flex;
+      background: #1d4f91;
+      color: #fff;
+      gap: 24px;
+      padding: 14px 26px;
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.17);
+    }
+
+    .toolbar > div {
+      position: relative;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .toolbar > div:hover {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .toolbar > div:hover .dropdown {
+      display: block;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #ffffff;
+      color: #1c2d45;
+      border: 1px solid #c3d4ea;
+      border-radius: 8px;
+      min-width: 170px;
+      z-index: 10;
+      box-shadow: 0 12px 25px rgba(42, 84, 148, 0.24);
+    }
+
+    .dropdown span {
+      display: block;
+      padding: 10px 14px;
+      border-bottom: 1px solid #dde8f7;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .dropdown span:hover {
+      background: #f0f7ff;
+    }
+
+    .dropdown span:last-child {
+      border-bottom: none;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 30px auto;
+      padding: 0 18px 36px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      color: #1e3a65;
+      font-size: 2rem;
+      text-shadow: 0 2px 3px rgba(71, 100, 139, 0.15);
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 26px 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    section:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(36, 71, 126, 0.22);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.26rem;
+      color: #264b86;
+    }
+
+    .info {
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #1f3a5b;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid #cdd9ec;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      background: #ffffff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(81, 138, 238, 0.18);
+    }
+
+    .form-group select {
+      appearance: none;
+      background: linear-gradient(0deg, #fff 92%, transparent 0%);
+      background-position: right 1rem center;
+      background-repeat: no-repeat;
+      background-size: 0.65rem;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      background-image: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 16px rgba(59, 113, 227, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(49, 98, 196, 0.42);
+    }
+
+    .btn.secondary {
+      background-image: linear-gradient(135deg, #7fa0c7, #a9bedf);
+      color: #173152;
+    }
+
+    .notice {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #4f6f9d;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar" aria-label="Application menu">
+    <div>
+      File
+      <div class="dropdown" aria-label="File menu">
+        <span>New</span>
+        <span>Open</span>
+        <span>Save</span>
+        <span>Quit</span>
+        <span>Close</span>
+      </div>
+    </div>
+    <div>
+      Edit
+      <div class="dropdown" aria-label="Edit menu">
+        <span>Copy</span>
+        <span>Cut</span>
+        <span>Paste</span>
+      </div>
+    </div>
+    <div>
+      Format
+      <div class="dropdown" aria-label="Format menu">
+        <span>Bold</span>
+        <span>Italics</span>
+        <span class="underline">Underline</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <h1>HCI Forms</h1>
+
+    <section>
+      <h2>1. Simple Input Form</h2>
+      <p class="info">Task: Create a form with labeled fields (Simple, readable).</p>
+      <form id="contactForm" autocomplete="off">
+        <div class="form-group">
+          <label for="studentName">Student Name</label>
+          <input id="studentName" name="studentName" type="text" placeholder="e.g., Mary Jane" required />
+        </div>
+
+        <div class="form-group">
+          <label for="studentEmail">Email Address</label>
+          <input id="studentEmail" name="studentEmail" type="email" placeholder="e.g., tonny@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="studentPhone">Phone Number</label>
+          <input id="studentPhone" name="studentPhone" type="tel" placeholder="e.g., +1-234-567-8900" />
+        </div>
+
+        <div class="form-group">
+          <label for="moreInfo">Additional Notes</label>
+          <textarea id="moreInfo" name="moreInfo" rows="4" placeholder="Optional details..."></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Submit</button>
+          <button type="reset" class="btn secondary">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>2. Unit Registration Form</h2>
+      <p class="info">Task: Create a form to register units (Readable, structured).</p>
+      <form id="unitForm" autocomplete="off">
+        <div class="form-group">
+          <label for="courseCode">Course Code</label>
+          <input id="courseCode" name="courseCode" type="text" placeholder="e.g., CSE101" required />
+        </div>
+
+        <div class="form-group">
+          <label for="unitName">Unit Name</label>
+          <input id="unitName" name="unitName" type="text" placeholder="e.g., Human Computer Interaction" required />
+        </div>
+
+        <div class="form-group">
+          <label for="semester">Semester</label>
+          <select id="semester" name="semester" required>
+            <option value="" disabled selected>Choose semester</option>
+            <option value="spring">Semester 1</option>
+            <option value="summer">Semester 2</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="credits">Credits</label>
+          <input id="credits" name="credits" type="number" min="1" max="10" placeholder="e.g., 3" required />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Register</button>
+          <button type="reset" class="btn secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Contact form submitted successfully.');
+      this.reset();
+    });
+
+    document.getElementById('unitForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Unit registered successfully.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
